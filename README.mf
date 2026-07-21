@@ -1,0 +1,52 @@
+# Ansible con Docker - 2do Parcial 
+
+## Objetivo de la práctica
+Crear un laboratorio con dos servidores Linux utilizando Docker y administrarlos con Ansible para automatizar tareas básicas de configuración.
+
+## Estructura del proyecto
+
+ansible-lab/
+├── docker-compose.yml
+├── inventory.ini
+├── playbook.yml
+└── README.md
+
+## Comandos para iniciar los contenedores
+
+```bash
+docker compose up -d
+docker ps
+```
+
+## Instalación de Python en los contenedores
+
+```bash
+docker exec -it server1 bash
+apt update
+apt install -y python3
+exit
+
+docker exec -it server2 bash
+apt update
+apt install -y python3
+exit
+```
+
+## Comando para comprobar la conexión con Ansible
+
+```bash
+ansible docker -i inventory.ini -m ping
+
+```
+
+## Comando para ejecutar el playbook
+
+```bash
+ansible-playbook -i inventory.ini playbook.yml
+```
+
+## Evidencia
+Agregar una captura de pantalla de la ejecución exitosa del playbook aquí.
+
+## Repositorio en GitHub
+Pegar aquí el enlace del repositorio.
